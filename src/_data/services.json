@@ -1,0 +1,30 @@
+[
+  {
+    "name": "VR Consulting",
+    "description": "We are virtual reality consultants. We can help you with all aspects of virtual reality, from headsets to apps to 360-degree video. We can help you find the right virtual reality solution for your needs and budget. We can also help you create and implement a virtual reality strategy for your business or organization."
+  },
+  {
+    "name": "AR Consulting",
+    "description": "We are augmented reality consultants. We can help you with all aspects of AR, from smart glasses to mobile AR experiences to spatial computing. We can help you find the right augmented reality solution for your needs and budget. We can also help you create and implement an AR strategy for your business or organization."
+  },
+  {
+    "name": "AI Services",
+    "description": "We provide AI consulting and development services to help you integrate artificial intelligence into your workflows and products. From custom AI agents and automation to generative AI for content creation and image generation, we can help you leverage the latest in machine learning and large language models. Whether you need AI strategy, prototype development, or production-ready integrations, we bring hands-on experience building with the tools that matter."
+  },
+  {
+    "name": "Metaverse Production and Prototyping",
+    "description": "Metaverse Production and Prototyping is a full service specializing in the creation of high quality prototypes and production ready products. We offer a wide range of services to our clients including VR prototypes, 3D User Interfaces, world building and simulation, integration with A.I. services, and more. We are dedicated to providing our clients with the best possible experience and are always available to answer any questions or concerns you may have."
+  },
+  {
+    "name": "3D Modeling",
+    "description": "We can create any type of 3D model you need — whether it's for a product, a character, or anything else. Our models are high-quality and realistic, and we always aim to exceed client expectations. Get in touch to get started on your project."
+  },
+  {
+    "name": "NFT Art Creation",
+    "description": "We can help you create NFT art pieces that are truly unique and one of a kind. Our services include creating the art, designing the piece, and adding animations and sound effects to really make it stand out."
+  },
+  {
+    "name": "Blockchain Knowledge Sharing",
+    "description": "We provide blockchain knowledge sharing services to help you stay up-to-date on the latest developments in this field. From understanding the basics of how blockchain works to learning about specific applications and use cases, we can provide the information and insights you need to make informed decisions. Whether you're looking to invest in a blockchain project or simply want to stay ahead of the curve, we can help."
+  }
+]

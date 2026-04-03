@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pageTitle: Blog — sirkitree.net
+---
+
+<div class="container blog-page">
+  <h1>Blog</h1>
+  {% if collections.posts.length %}
+    <ul class="post-list">
+      {% for post in collections.posts %}
+        <li>
+          <a href="{{ post.url }}">{{ post.data.title }}</a>
+          <time datetime="{{ post.date.toISOString() }}">{{ post.date.toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"}) }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+</div>

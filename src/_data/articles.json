@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Deep Coral Treasure",
+    "description": "Using A.I. in complex image creation",
+    "url": "https://hackmd.io/@sirkitree/deep-coral-treasure",
+    "image": "/assets/images/image01.jpg"
+  },
+  {
+    "title": "BridgeVoteR VR",
+    "description": "A case study where we utilized VR, photogrammetry, and blockchain technology to enable citizens to experience and then vote on the bridge to be built in their city.",
+    "url": "https://paper.dropbox.com/doc/BridgeVoteR-VR-Building-Bridges-to-Better-Democracy--BpF5mLQ6a01a7mKKCpqtaD7KAQ-7gXOGIaci03oY24QvNjFX",
+    "image": "/assets/images/image03.jpg"
+  },
+  {
+    "title": "Collaborative, Immersive, Mind Mapping",
+    "description": "The power of mind mapping in a virtual, collaborative environment.",
+    "url": "https://medium.com/@sirkitree/collaborative-immersive-mind-mapping-6d3b8f8ffcaa",
+    "image": "/assets/images/image07.jpg"
+  },
+  {
+    "title": "VBunny Go: Pioneering VR Filmmaking for Kids",
+    "description": "The Benefits of Integrating VR and Traditional Tools in Film Production",
+    "url": "https://medium.com/@sirkitree/vbunny-go-pioneering-vr-filmmaking-for-kids-eca4c6319efb",
+    "image": "/assets/images/image05.jpg"
+  },
+  {
+    "title": "Creating an Immersive VR Presentation",
+    "description": "A Journey Through a Team's Portfolio of Companies",
+    "url": "https://medium.com/@sirkitree/creating-an-immersive-vr-presentation-a-journey-through-a-teams-portfolio-of-companies-a71c3b304ec4",
+    "image": "/assets/images/image02.jpg"
+  }
+]

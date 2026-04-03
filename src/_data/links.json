@@ -1,0 +1,23 @@
+{
+  "Clients": [
+    { "label": "VBunny Go", "url": "https://vbunnygo.com/" },
+    { "label": "Simply VC", "url": "https://www.simply-vc.com.mt/" },
+    { "label": "ViARsys", "url": "https://www.viarsys.com/" },
+    { "label": "Black Bag Media", "url": "https://theblackbags.com/" },
+    { "label": "Infomatix", "url": "https://infomatix.io/" },
+    { "label": "Atomic Form", "url": "https://atomicform.com/" },
+{ "label": "i3Soft", "url": "https://www.i3soft.io/" }
+  ],
+  "Connect": [
+    { "label": "GitHub", "url": "https://github.com/sirkitree" },
+    { "label": "YouTube", "url": "https://youtube.com/sirkitree" },
+    { "label": "Discord", "url": "https://discordapp.com/users/sirkitree#9737" },
+    { "label": "Email", "url": "mailto:sirkitree@gmail.com" }
+  ],
+  "Art": [
+    { "label": "Opensea (ETH)", "url": "https://opensea.io/sirkitree" },
+    { "label": "Objkt (XTZ)", "url": "https://objkt.com/profile/tz1dCtXiYhZcRbBizGzzcw9Tnkpiz5t8BfnD" },
+    { "label": "fx_hash (XTZ)", "url": "https://www.fxhash.xyz/generative/26194" },
+    { "label": "Singular (KSM)", "url": "https://singular.app/space/GWea1A23pv697CUMp2aadikC5kpA2j25eQemRfxAPkHfxvj" }
+  ]
+}

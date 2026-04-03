@@ -1,0 +1,138 @@
+---
+layout: base.njk
+pageTitle: sirkitree.net
+---
+
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo"><img src="/assets/favicon.svg" alt="" class="nav-icon"> {{ site.title }}</a>
+    <ul class="nav-links">
+      <li><a href="#experience">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#gallery">Art</a></li>
+      <li><a href="#links">Links</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="hero-label">{{ site.tagline }}</p>
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-subtitle">{{ site.subtitle }}</p>
+    <a href="#experience" class="hero-cta">experience</a>
+  </div>
+</header>
+
+<section id="experience" class="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      {% for paragraph in site.description %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+    <div class="about-image">
+      <img src="/assets/images/image14.jpg" alt="{{ site.title }} team" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <h2>Services</h2>
+    <div class="services-grid">
+      {% for service in services %}
+        <div class="service-card">
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="services-cta">
+      <p>Interested in working together?</p>
+      <a href="mailto:{{ site.email }}" class="hero-cta">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="videos" class="videos">
+  <div class="container">
+    <h2>Videos</h2>
+    <div class="videos-grid">
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/Robdu6qA-Us?rel=0&controls=1" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/VBDtEVjBLOY?rel=0&controls=1" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-embed">
+        <iframe src="https://sketchfab.com/models/a71a2dde13284c77af6d0d4360c2eaff/embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="articles" class="articles">
+  <div class="container">
+    <h2>Articles</h2>
+    <div class="articles-grid">
+      {% for article in articles %}
+        <a href="{{ article.url }}" class="article-card" target="_blank" rel="noopener">
+          <img src="{{ article.image }}" alt="{{ article.title }}" loading="lazy">
+          <div class="article-content">
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.description }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="container">
+    <h2>NFT Art</h2>
+    <div class="gallery-grid">
+      {% for piece in gallery %}
+        <a href="{{ piece.url }}" class="gallery-card" target="_blank" rel="noopener">
+          <img src="{{ piece.image }}" alt="{{ piece.title }}" loading="lazy">
+          <div class="gallery-info">
+            <h3>{{ piece.title }}</h3>
+            <p>{{ piece.collection }} &middot; {{ piece.platform }}</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="links" class="links">
+  <div class="container">
+    {% for category, items in links %}
+      <div class="link-group">
+        <h3>{{ category }}</h3>
+        <ul>
+          {% for link in items %}
+            <li>
+              {% if link.url == "#" %}
+                <span>{{ link.label }}</span>
+              {% elif link.url.startsWith("mailto:") %}
+                <a href="{{ link.url }}">{{ link.label }}</a>
+              {% else %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {{ site.title }}</p>
+  </div>
+</footer>
