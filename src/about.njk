@@ -1,0 +1,270 @@
+---
+layout: base.njk
+pageTitle: About — sirkitree.net
+---
+
+{% set subnav %}
+<li><a href="#career">Career</a></li>
+<li><a href="#creations">Creations</a></li>
+<li><a href="#code">Code</a></li>
+<li><a href="#writings">Writings</a></li>
+<li><a href="#connect">Connect</a></li>
+{% endset %}
+{% include "nav.njk" %}
+
+<header class="hero about-hero">
+  <div class="container">
+    <p class="hero-label">Technologist, Artist, Thought Leader</p>
+    <h1 class="hero-title">Jerad Bitner</h1>
+    <p class="hero-subtitle">sirkitree</p>
+    <p class="about-intro">An interactive exploration of a multifaceted career navigating the intersections of cutting-edge technology, digital art, and intellectual discourse.</p>
+  </div>
+</header>
+
+<section id="career" class="about-section">
+  <div class="container">
+    <h2 class="section-heading">Career Journey</h2>
+
+    <div class="timeline">
+      <div class="timeline-item timeline-active">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2024 &ndash; Present</span>
+          <h3>Lead Technical Project Manager &mdash; Lullabot</h3>
+          <p>Leading technical project management for one of the most respected Drupal and web development consultancies, driving projects for major clients.</p>
+          <ul class="timeline-tags">
+            <li>Project Management</li>
+            <li>Technical Leadership</li>
+            <li>Drupal</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2023 &ndash; 2024</span>
+          <h3>Fractional CTO &mdash; ViARsys</h3>
+          <p>Provides strategic leadership for a universal solution provider in virtual, augmented, and mixed reality, overseeing software development, hardware installation, and event support.</p>
+          <ul class="timeline-tags">
+            <li>XR Solutions</li>
+            <li>Immersive Events</li>
+            <li>Strategic Leadership</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2022 &ndash; 2024</span>
+          <h3>Sole Owner &mdash; sirkitree.eth</h3>
+          <p>Independent venture exploring Web3, XR, and creative technology as a solo operator.</p>
+          <ul class="timeline-tags">
+            <li>Web3</li>
+            <li>XR</li>
+            <li>Independent</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2010 &ndash; 2022</span>
+          <h3>Senior Developer &amp; Technical PM &mdash; Lullabot</h3>
+          <p>Long-standing contributor driving projects for major clients and sharing expertise through articles and talks.</p>
+          <ul class="timeline-tags">
+            <li>Drupal</li>
+            <li>Development</li>
+            <li>Thought Leadership</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2008 &ndash; 2010</span>
+          <h3>Developer &mdash; Rapid Waters Development</h3>
+          <p>Built web solutions and honed full-stack development skills during the early days of modern web frameworks.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2006 &ndash; 2008</span>
+          <h3>Developer &mdash; Sony Music</h3>
+          <p>Worked with one of the world's largest music companies, building digital experiences at the intersection of entertainment and technology.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-date">2005</span>
+          <h3>Developer &mdash; C/S Group &amp; Hospital System</h3>
+          <p>Early career foundations in enterprise and healthcare systems development.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creations" class="about-section about-section--alt">
+  <div class="container">
+    <h2 class="section-heading">Creative Universe</h2>
+    <p class="section-intro">Artistic expression deeply intertwined with technology &mdash; from NFT collections and intricate 3D models to pioneering experiments in VR and AI-assisted art. Each piece reflects a blend of technical skill and creative vision, pushing the boundaries of digital expression.</p>
+
+    <div class="creations-grid">
+      <div class="creation-card">
+        <div class="creation-icon">AI</div>
+        <h3>AI-Assisted Art</h3>
+        <p>Utilizing Midjourney and Disco Diffusion to create complex collage compositions through an iterative process of text-to-image generation and digital painting in Krita.</p>
+      </div>
+
+      <div class="creation-card">
+        <div class="creation-icon">VR</div>
+        <h3>VR Art &amp; Garden Project</h3>
+        <p>A collaborative VR art piece drawn in Tilt Brush, serving as a platform for human connection, empathy, and creative expression.</p>
+      </div>
+
+      <div class="creation-card">
+        <div class="creation-icon">XR</div>
+        <h3>Early VR Evangelism</h3>
+        <p>Authored articles in 2012 exploring the potential of JanusVR for enterprise, education, and social collaboration, demonstrating early adoption of immersive web tech.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="code" class="about-section">
+  <div class="container">
+    <h2 class="section-heading">Code &amp; Contributions</h2>
+    <p class="section-intro">Committed to the open-source community and development best practices, with a focus on not just writing code but optimizing the process of building software.</p>
+
+    <div class="github-profile-stats">
+      <span>117 public repos</span>
+      <span>173 followers</span>
+    </div>
+
+    <div class="repos-grid">
+      <a href="https://github.com/sirkitree/claude-conversation-saver" class="repo-card" target="_blank" rel="noopener">
+        <h3>claude-conversation-saver</h3>
+        <p>A Claude Code plugin that auto-saves and indexes your conversations. Never lose context again.</p>
+        <div class="code-stats">
+          <span>Shell</span>
+          <span>11 stars</span>
+        </div>
+      </a>
+      <a href="https://github.com/sirkitree/conversation-logger" class="repo-card" target="_blank" rel="noopener">
+        <h3>conversation-logger</h3>
+        <p>Claude Code skill for saving, searching, and retrieving conversation transcripts.</p>
+        <div class="code-stats">
+          <span>Shell</span>
+          <span>10 stars</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="github-chart">
+      <img src="https://ghchart.rshah.org/00FFFF/sirkitree" alt="GitHub Contribution Chart" loading="lazy">
+    </div>
+
+    <div class="pm-expertise">
+      <h3>Project Management Expertise</h3>
+      <p>Multiple articles on optimizing development workflows, sharing evolving use of GitHub for project management. Key methodologies include:</p>
+      <ul>
+        <li>Structuring project boards with clear columns like "Upcoming," "Discovery," "Development," and "Done."</li>
+        <li>Defining epics and user stories for clear tracking of features.</li>
+        <li>Utilizing issue templates and labels for consistency and efficient filtering.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="writings" class="about-section about-section--alt">
+  <div class="container">
+    <h2 class="section-heading">Writings &amp; Thought Leadership</h2>
+    <p class="section-intro">Insights on technology, personal growth, and industry best practices &mdash; exploring topics from AI-driven coding and web accessibility to introspective analyses.</p>
+
+    <div class="writings-grid">
+      <a href="https://jeradbitner.com/2026/04/designing-with-pencil-and-claude-code/" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">AI &amp; Design</span>
+        <h3>Designing with Pencil and Claude Code</h3>
+        <p class="writing-source">Personal Blog &middot; Apr 2026</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/building-ai-powered-project-management-system" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">AI &amp; Project Management</span>
+        <h3>Building an AI-Powered Project Management System</h3>
+        <p class="writing-source">Lullabot &middot; Sep 2025</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/supercharge-your-ai-coding-cursor-rules-and-memory-banks" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">AI &amp; Future Tech</span>
+        <h3>How to Supercharge AI Coding with Cursor Rules and Memory Banks</h3>
+        <p class="writing-source">Lullabot &middot; Jun 2025</p>
+      </a>
+      <a href="https://jeradbitner.com/blog/comparing-ai-coding-memory-tools" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">AI &amp; Future Tech</span>
+        <h3>Two Approaches to AI Coding Memory</h3>
+        <p class="writing-source">Personal Blog &middot; Feb 2026</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/transforming-ebooks-pdfs-accessible-web-experiences" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">Web Development</span>
+        <h3>Transforming eBooks: From PDFs to Accessible Web Experiences</h3>
+        <p class="writing-source">Lullabot &middot; Oct 2024</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/art-jira-ticketing-best-practices-and-issue-schema" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">Project Management</span>
+        <h3>The Art of Jira: Ticketing Best Practices</h3>
+        <p class="writing-source">Lullabot &middot; Sep 2024</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/art-jira-company-versus-team" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">Project Management</span>
+        <h3>The Art of Jira: Company Versus Team</h3>
+        <p class="writing-source">Lullabot &middot; Jul 2024</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/art-jira-scrum-and-kanban" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">Project Management</span>
+        <h3>The Art of Jira: Scrum and Kanban</h3>
+        <p class="writing-source">Lullabot &middot; Jun 2024</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/virtual-mandalas" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">VR &amp; Art</span>
+        <h3>Virtual Mandalas</h3>
+        <p class="writing-source">Lullabot &middot; Oct 2019</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/project-management-with-github-v2" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">Project Management</span>
+        <h3>Project Management with GitHub: v2</h3>
+        <p class="writing-source">Lullabot &middot; Nov 2018</p>
+      </a>
+      <a href="https://www.lullabot.com/articles/vr-art-tools-examples" class="writing-card" target="_blank" rel="noopener">
+        <span class="writing-tag">VR &amp; Art</span>
+        <h3>VR Art: Tools &amp; Examples</h3>
+        <p class="writing-source">Lullabot &middot; Jan 2018</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="connect" class="about-connect">
+  <div class="container">
+    <h2 class="section-heading">Connect</h2>
+    <div class="connect-links">
+      <a href="https://github.com/sirkitree" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://sketchfab.com/sirkitree" target="_blank" rel="noopener">Sketchfab</a>
+      <a href="https://opensea.io/sirkitree" target="_blank" rel="noopener">OpenSea</a>
+      <a href="https://www.lullabot.com/about/jerad-bitner" target="_blank" rel="noopener">Lullabot</a>
+      <a href="https://jeradbitner.com" target="_blank" rel="noopener">Blog</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; {{ site.title }}</p>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo"><img src="/assets/favicon.svg" alt="" class="nav-icon"> {{ site.title }}</a>
+    <ul class="nav-links">
+      <li><a href="/"{% if page.url == "/" %} class="nav-active"{% endif %}>Home</a></li>
+      <li><a href="/about/"{% if page.url == "/about/" %} class="nav-active"{% endif %}>About</a></li>
+      <li><a href="/blog/"{% if page.url == "/blog/" or page.url.startsWith("/blog/") %} class="nav-active"{% endif %}>Blog</a></li>
+    </ul>
+  </div>
+  {% if subnav %}
+  <div class="sub-nav">
+    <div class="container">
+      <ul class="sub-nav-links">
+        {{ subnav | safe }}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+</nav>
