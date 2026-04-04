@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+<nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/favicon.svg" alt="" class="nav-icon"> sirkitree.net
+    </a>
+  </div>
+</nav>
+
+<article class="article">
+  <div class="article-inner">
+    <a href="/" class="article-back">&larr; Back</a>
+    <time class="article-date">{{ date | readableDate }}</time>
+    {{ content | safe }}
+  </div>
+</article>
