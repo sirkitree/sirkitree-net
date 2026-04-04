@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turning luggage tags into AR experiences for ServiceNow — sirkitree.net</title>
+  <meta name="description" content="VR, AR, &amp; AI Strategy, Design, Development, &amp; Project Management">
+  <meta property="og:title" content="Turning luggage tags into AR experiences for ServiceNow — sirkitree.net">
+  <meta property="og:description" content="VR, AR, &amp; AI Strategy, Design, Development, &amp; Project Management">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sirkitree.net/assets/images/card.jpg">
+  <meta property="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="site-nav">
+  <div class="container nav-inner">
+    <a href="/" class="nav-logo">
+      <img src="/assets/favicon.svg" alt="" class="nav-icon"> sirkitree.net
+    </a>
+  </div>
+</nav>
+
+<article class="article">
+  <div class="article-inner">
+    <a href="/" class="article-back">&larr; Back</a>
+    <time class="article-date">April 3, 2026</time>
+    <h1>Turning luggage tags into AR experiences for ServiceNow</h1>
+<p>I spent the last two months building something I didn't expect to work as well as it did: an AR experience that launches from a physical luggage tag. No app. No download. You scan a QR code and 3D content appears in your browser, personalized to you and your company.</p>
+<p><img src="/assets/images/servicenow-ar/hero-concept.jpg" alt="Concept art showing the full experience flow: the box arrives, the executive scans the tag, and a portal of 3D content opens on their phone"></p>
+<p>The client is ServiceNow. They're hosting their annual Knowledge conference in May at the Venetian in Las Vegas, and they wanted their invitations to Fortune 500 executives to actually feel worth opening. Not another email. Something you'd show a colleague.</p>
+<h2>The problem we were solving</h2>
+<p>ServiceNow's ABM team sends invitations to C-level execs at companies like Schneider Electric, Boeing, McDonald's, Costco, Walmart, and Ulta. These people get buried in conference invites. The bar for getting their attention is high.</p>
+<p>Their previous AR experience had been built by an overseas agency. Slow turnaround, expensive, and spinning up a new account took weeks. They needed something that could scale to 50+ accounts without a proportional increase in effort.</p>
+<h2>What the experience looks like</h2>
+<p>The executive gets a box in the mail. Inside is a branded acrylic luggage tag with a leather loop, packed alongside some snacks and swag. On the tag: a QR code.</p>
+<p><img src="/assets/images/servicenow-ar/card-concept.jpg" alt="Mockup of the branded luggage tag with QR code and AR marker"></p>
+<p>Scan it, and the AR experience opens right in Safari or Chrome. There's a quick email check (so we know who you are), then a personalized welcome screen with your name. A glowing infinity loop floats in 3D, branded to your company, with tappable hotspots linking to keynote sessions, VIP events, and registration. There's also a personalized video from ServiceNow's Chief Customer Officer.</p>
+<p><img src="/assets/images/servicenow-ar/auth-and-experience.jpg" alt="The email auth screen and the full AR experience side by side — login on the left, Boeing-branded infinity loop with video and hotspots on the right"></p>
+<p>Then you put the tag on your desk. Or your bag. Either way, it sticks around.</p>
+<p><img src="/assets/images/servicenow-ar/user-journey.jpg" alt="The user journey: scan, unlock, enter content, RSVP"></p>
+<p>The one design decision I keep coming back to: no app download. Every friction point between &quot;receives invitation&quot; and &quot;sees the content&quot; is where you lose people. Killing the app store step probably mattered more than anything else we built.</p>
+<h2>How it's built</h2>
+<p>It's a TypeScript monorepo with three packages, deployed on Vercel.</p>
+<p>The AR client runs in the browser with <a href="https://threejs.org/">Three.js</a> for 3D rendering and <a href="https://hiukim.github.io/mind-ar-js-doc/">MindAR</a> for image tracking. The infinity loop uses custom GLSL shaders for particle effects and lemniscate curve animations. Hotspot labels use CSS2DRenderer so they stay sharp at any zoom. The whole client bundle is under 3MB.</p>
+<p>The API layer is serverless functions handling experience config, analytics, and PDF generation for print-ready QR codes. Each account gets a unique URL (like <code>/costco</code> or <code>/schneider-electric</code>), but it's the same client code pulling different config from the API.</p>
+<p>Content lives in Sanity CMS. The marketing team can change account branding, hotspot text, event details, and RSVP links without us deploying anything. Adding a new account takes under an hour: create it in the CMS, upload a logo, pick colors, write the copy, done.</p>
+<h3>The MindAR decision</h3>
+<p>We looked at 8th Wall early on. It was the industry standard for WebAR image tracking. Then Niantic open-sourced parts of the platform in late February 2026, so we evaluated it again. Turns out the image tracking engine stayed proprietary, the binary was frozen, and the platform had been retired. No future updates.</p>
+<p>MindAR does what we need: it tracks a printed marker at arm's length reliably, integrates natively with Three.js, and it's MIT licensed. I wouldn't call it best-in-class for every AR scenario, but for our use case it's solid and we don't depend on a company that might disappear.</p>
+<h3>A deployment gotcha worth mentioning</h3>
+<p>pnpm's strict dependency hoisting bit us. Serverless functions on Vercel couldn't resolve packages installed in workspace sub-packages. We ended up writing self-contained API functions that call Sanity's HTTP API with <code>fetch()</code> instead of importing the SDK. Not elegant, but it works and it's easy to reason about.</p>
+<h2>Scaling without multiplying effort</h2>
+<p>This is the part I'm most pleased with. Every account gets a different experience, but they all run on the same codebase. The CMS schema handles:</p>
+<ul>
+<li>Account branding (logo, colors, gradients)</li>
+<li>Experience format (we support an infinity loop and a portal variant, switched via a discriminated union in the type system)</li>
+<li>Six hotspot positions around the 3D visualization, each with its own content and links</li>
+<li>Per-account video with fallback to a generic version</li>
+<li>Countdown targets, RSVP URLs, event specifics</li>
+</ul>
+<p>Adding account #7 is a content task. It doesn't touch code. That's the whole point.</p>
+<h2>Tracking engagement</h2>
+<p>We built a server-rendered dashboard that tracks four things:</p>
+<ol>
+<li>Opens (how many people scanned their tag)</li>
+<li>Video plays</li>
+<li>Hotspot views (which sessions and events got taps)</li>
+<li>RSVP clicks</li>
+</ol>
+<p><img src="/assets/images/servicenow-ar/dashboard.png" alt="The engagement dashboard showing conversion funnel, device breakdown, and per-account activity"></p>
+<p>Every interaction fires a lightweight event to our tracking API. The dashboard loads fast because it's server-rendered, and the marketing team can access it with a simple authenticated URL.</p>
+<p>I like this part because it closes a loop that physical marketing usually leaves open. You ship boxes, you hope for the best. Here, the team can see which accounts engaged, what they looked at, and whether they registered.</p>
+<h2>Things I'd do differently (and things that went right)</h2>
+<p>We spent real time on a crystal desk sculpture concept early in the project. Gorgeous idea. But manufacturing was complex, shipping was expensive, and the AR trigger surface was harder to work with. The luggage tag ended up being lighter, cheaper, and something people actually keep. Sometimes the less ambitious physical object is the better one.</p>
+<p>Giving the marketing team a real-time CMS was the right call. Content changed constantly during the project. Event times shifted, RSVP links got updated, new accounts got added late. If every change required a deploy, we'd still be deploying.</p>
+<p>A few recipients have already shown the experience to coworkers. That's the kind of organic reach you can't really plan for, but a physical object on someone's desk makes it more likely than a link in an email thread.</p>
+<h2>What comes next</h2>
+<p>This was Phase 1 of a broader AR strategy for ServiceNow. Phase 2 is immersive environment experiences: think walking through a warehouse and seeing ServiceNow data overlaid on equipment. Phase 3 is AR glasses with live platform data. We're a ways from that, but the templating architecture we built now should carry forward.</p>
+<p>The tags are shipping this month. Knowledge 2026 is in May. I'll be watching the dashboard to see what happens.</p>
+<hr>
+<p><em>Built with Three.js, MindAR, Sanity CMS, and Vercel. Designed and developed by <a href="https://hiresource.io">Source</a>.</em></p>
+
+  </div>
+</article>
+
+</body>
+</html>
